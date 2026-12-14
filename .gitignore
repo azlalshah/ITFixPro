@@ -1,0 +1,10 @@
+.venv/
+build/
+dist/
+installer/output/
+installer/ITFixPro_payload.zip
+installer/setup_gui.py
+__pycache__/
+*.pyc
+.pytest_cache/
+*.spec
