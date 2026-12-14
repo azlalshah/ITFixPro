@@ -10,8 +10,8 @@ import os
 from pathlib import Path
 import shutil
 
-AVAILABLE_MODELS = ("gemini-2.5-flash", "gemini-2.5-flash-lite")
-DEFAULT_MODEL = "gemini-2.5-flash"
+AVAILABLE_MODELS = ("gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash")
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_UPDATE_URL = "https://api.github.com/repos/azlalshah/ITFixPro/releases/latest"
 
 

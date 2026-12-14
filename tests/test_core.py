@@ -13,14 +13,14 @@ from src import ai_engine, config, plugins, runner, troubleshooters, updater
 
 def test_dpapi_roundtrip_and_wipe(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
-    cfg_path = config.save_config("AIzaSyTestKey12345", "gemini-2.5-flash-lite", update_url="https://example.com/latest.json")
+    cfg_path = config.save_config("AIzaSyTestKey12345", "gemini-3.5-flash", update_url="https://example.com/latest.json")
     assert cfg_path.exists()
     raw = cfg_path.read_text(encoding="utf-8")
     assert "AIzaSyTestKey12345" not in raw
 
     loaded = config.load_config()
     assert loaded["api_key"] == "AIzaSyTestKey12345"
-    assert loaded["model"] == "gemini-2.5-flash-lite"
+    assert loaded["model"] == "gemini-3.5-flash"
     assert loaded["update_url"] == "https://example.com/latest.json"
 
     report = runner.save_report("network", "sample log")
@@ -101,7 +101,7 @@ def test_ai_engine_json_parsing_and_safety_flagging() -> None:
 
     with patch("src.ai_engine.genai.Client") as mock_client_cls:
         mock_client_cls.return_value.models.generate_content.return_value = mock_resp
-        plan = ai_engine.analyze_issue("fake-key", "gemini-2.5-flash", "Net nahi chal raha")
+        plan = ai_engine.analyze_issue("fake-key", "gemini-3.5-flash-lite", "Net nahi chal raha")
 
     assert plan.diagnosis == "DNS cache is stale."
     assert plan.total_tokens == 200

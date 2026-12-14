@@ -1,7 +1,7 @@
 ﻿[Setup]
 AppId={{8D7F2B3A-4C9E-4F1D-9A2B-1E7B9C0D4A11}
 AppName=ITFix Pro
-AppVersion=1.1.0
+AppVersion=1.1.1
 AppPublisher=ITFix Pro
 DefaultDirName={localappdata}\ITFixPro
 DefaultGroupName=ITFix Pro
